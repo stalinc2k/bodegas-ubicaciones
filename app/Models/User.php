@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -29,4 +30,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    //Relacion con la tabla warehouse(bodega) 1-m
+    public function warehouse(): HasMany{
+        return $this->hasMany(Warehouse::class);
+    }
+     //Relacion con la tabla location 1-m
+    public function location(): HasMany{
+        return $this->hasMany(Location::class);
+    }
+    
 }
